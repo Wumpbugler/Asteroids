@@ -25,14 +25,18 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
-        screen.fill((25, 0, 51))
-        P1.draw(screen)
+        P1.update(dt)
 
         
-        test += 1
-        if test >=480:
-            print(f"{1/dt} fps")
-            test = 0
+
+        
+        #test += 1 
+        #if test >=480: #prints fps
+        #    print(f"{1/dt} fps")
+        #    test = 0
+
+        screen.fill((25, 0, 51))
+        P1.draw(screen)
 
         pygame.display.flip() #Keep this last
         dt = clock.tick(60) / 1000
