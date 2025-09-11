@@ -1,5 +1,7 @@
 import pygame
 from constants import *
+from player import Player
+
 
 
 
@@ -10,8 +12,10 @@ def main():
 
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
-    if pygame.init() == True:
-        print("pygame initialized")
+    clock = pygame.time.Clock()
+    dt = 0
+    P1 = Player((SCREEN_WIDTH / 2), (SCREEN_HEIGHT / 2))
+    test = 0
 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
@@ -22,14 +26,19 @@ def main():
                 return
 
         screen.fill((25, 0, 51))
+        P1.draw(screen)
 
         
-
-
-
-
+        test += 1
+        if test >=480:
+            print(f"{1/dt} fps")
+            test = 0
 
         pygame.display.flip() #Keep this last
+        dt = clock.tick(60) / 1000
+        
+        
+
 
 
 
