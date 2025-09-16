@@ -3,6 +3,7 @@ from constants import *
 from player import Player
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from shot import Shot
 
 
 
@@ -18,9 +19,12 @@ def main():
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     rocks = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
     Player.containers = (updatable, drawable)
     Asteroid.containers = (updatable, drawable, rocks)
     AsteroidField.containers = (updatable)
+    Shot.containers = (updatable, drawable, shots)
+    destroyed = 0
 
     clock = pygame.time.Clock()
     dt = 0
@@ -39,7 +43,12 @@ def main():
         for rock in rocks:
             if P1.collide(rock):
                 print("Game Over!")
+                print(f"Asteroids Destroyed: {destroyed}")
                 return
+            for shot in shots:
+                if shot.collide(rock):
+                    rock.kill()
+                    destroyed += 1
 
         
 
