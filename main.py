@@ -47,7 +47,8 @@ def main():
                 return
             for shot in shots:
                 if shot.collide(rock):
-                    rock.kill()
+                    rock.split()
+                    shot.kill()
                     destroyed += 1
 
         
